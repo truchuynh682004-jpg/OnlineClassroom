@@ -1,0 +1,538 @@
+
+/* ========================================
+   1. GLOBAL
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --sidebar-bg: #17243a;
+  --sidebar-hover: #263b5b;
+  --page-bg: #f4f7fb;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* ========================================
+   2. MAIN LAYOUT
+======================================== */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ========================================
+   3. SIDEBAR
+======================================== */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  background: var(--sidebar-bg);
+  padding: 24px 16px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 38px;
+  padding: 0 8px;
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+}
+
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  color: #cbd5e1;
+  padding: 12px 15px;
+  border-radius: 9px;
+  margin-bottom: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: var(--sidebar-hover);
+  color: #ffffff;
+}
+
+.sidebar .nav-link.active {
+  border-left: 3px solid #60a5fa;
+}
+
+/* ========================================
+   4. MAIN CONTENT
+======================================== */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  background: var(--page-bg);
+}
+
+/* ========================================
+   5. TOPBAR
+======================================== */
+
+.topbar {
+  min-height: 68px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.topbar h5 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* ========================================
+   6. PAGE CONTENT
+======================================== */
+
+.dashboard-content {
+  padding: 28px;
+}
+
+.dashboard-content h3 {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.dashboard-content > p,
+.dashboard-content .text-muted {
+  color: var(--text-muted);
+}
+
+/* ========================================
+   7. DASHBOARD CARDS
+======================================== */
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07);
+}
+
+.dashboard-card h6 {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.dashboard-card h2 {
+  margin-top: 14px;
+  color: var(--primary);
+  font-size: 27px;
+  font-weight: 700;
+}
+
+/* ========================================
+   8. TABLES
+======================================== */
+
+.table {
+  color: var(--text-main);
+  vertical-align: middle;
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 12px;
+}
+
+.table tbody td {
+  padding: 15px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.table-hover tbody tr:hover {
+  background: #f8fbff;
+}
+
+/* ========================================
+   9. BUTTONS
+======================================== */
+
+.btn {
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-sm {
+  padding: 6px 11px;
+}
+
+/* ========================================
+   10. COURSE FORM LABELS
+======================================== */
+
+.course-field-label {
+  display: block;
+  width: 100%;
+  padding: 10px 13px;
+  margin-bottom: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-left: 4px solid var(--primary);
+  border-radius: 7px;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* ========================================
+   11. MODALS
+======================================== */
+
+.modal-content {
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: #f0f5ff;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.modal-title {
+  font-weight: 700;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+  border-radius: 8px;
+  padding: 10px 13px;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ========================================
+   12. LOGIN PAGE
+======================================== */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #172554, #2563eb);
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-header h2 {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.login-header p {
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+.login-card .form-label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.login-card .form-control {
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.login-card .btn {
+  padding: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* ========================================
+   13. RESPONSIVE
+======================================== */
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .dashboard-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 175px;
+    min-width: 175px;
+    padding: 20px 10px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 15px;
+  }
+
+  .dashboard-content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+  }
+
+  .brand {
+    margin-bottom: 15px;
+  }
+
+  .sidebar .nav-link {
+    margin-bottom: 4px;
+  }
+
+  .topbar {
+    gap: 12px;
+  }
+}
+
+/* ========================================
+   MODERN SIDEBAR
+======================================== */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2563eb;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+}
+
+.sidebar-label {
+  color: #8292aa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin: 15px 10px 12px;
+}
+
+.sidebar .nav-link {
+  gap: 12px;
+  min-height: 44px;
+}
+
+.menu-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.sidebar .nav-link.active {
+  background: #2563eb;
+  border-left: none;
+  color: white;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 10px 5px;
+  border-top: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sidebar-footer small {
+  color: #8292aa;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+/* ========================================
+   MODERN TOPBAR
+======================================== */
+
+.topbar {
+  min-height: 76px;
+}
+
+.topbar-title h5 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.topbar-title small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.user-info strong {
+  font-size: 13px;
+  color: #1e293b;
+}
+
+.user-info small {
+  color: #64748b;
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .topbar-title small {
+    display: none;
+  }
+}
