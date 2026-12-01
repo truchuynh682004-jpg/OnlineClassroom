@@ -155,4 +155,11 @@ Lưu ý: MongoDB phải được khởi động trước khi chạy Backend.
 - MSV: 1822040010
 - Trường: Đại học công nghệ đồng nai
 - Công nghệ: MongoDB, Express.js, React.js, Node.js
+## 8. Tài khoản admin, teacher, student
+- Tài khoản: admin@onlineclassroom.com
+MK: Admin@123456
+- Tài Khoản: nguyenvanc@gmail.com
+Abc@123
+- Tài Khoản: nguyenvanb@gmail.com
+Abc@123
 
